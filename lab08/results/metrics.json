@@ -1,0 +1,60 @@
+{
+    "backend": "fbgemm",
+    "manual_quant": {
+        "8_bit": {
+            "per_tensor_mse": 6.377837848958734e-07,
+            "per_channel_mse": 2.355226484951345e-07
+        },
+        "4_bit": {
+            "per_tensor_mse": 0.0002089041518047452,
+            "per_channel_mse": 7.644350989721715e-05
+        },
+        "2_bit": {
+            "per_tensor_mse": 0.00384696526452899,
+            "per_channel_mse": 0.0028369261417537928
+        }
+    },
+    "onnx": {
+        "max_abs_diff": 1.430511474609375e-06,
+        "within_1e_4": true,
+        "onnx_latency_ms": 0.1468373330620428,
+        "onnx_size_mb": 3.146608352661133
+    },
+    "variants": {
+        "Baseline (FP32)": {
+            "acc": 91.11,
+            "size_mb": 3.1482620239257812,
+            "latency_ms": 0.5264279999149343
+        },
+        "Dynamic Quant (INT8)": {
+            "acc": 91.03,
+            "size_mb": 0.8453540802001953,
+            "latency_ms": 0.6780493337040147
+        },
+        "Static Quant (INT8)": {
+            "acc": 91.14,
+            "size_mb": 0.8006267547607422,
+            "latency_ms": 0.4747926668884853
+        },
+        "Pruned (50%)": {
+            "acc": 92.2,
+            "size_mb": 3.147754669189453,
+            "latency_ms": 0.5567039999489982
+        },
+        "Pruned + Quant": {
+            "acc": 92.2,
+            "size_mb": 0.8453388214111328,
+            "latency_ms": 0.7262093333217005
+        },
+        "Distilled Student": {
+            "acc": 89.38,
+            "size_mb": 0.40694427490234375,
+            "latency_ms": 0.42872466690217453
+        },
+        "Distilled + Quant": {
+            "acc": 89.31,
+            "size_mb": 0.11943244934082031,
+            "latency_ms": 0.6388906668871641
+        }
+    }
+}
